@@ -1,0 +1,157 @@
+{
+  "_about": "English tells: what makes a post read as machine-written or machine-translated. Written from scratch by CONNECT AI LAB for this kit (MIT + Commons Clause, see LICENSE); no list was copied. strong = almost always a tell, medium = a tell when it piles up (minCount = how many before it counts). Copy this file into your run folder as tells.en.json to change it.",
+  "lang": "en",
+  "patterns": [
+    {
+      "id": "en-open-today",
+      "family": "stock opener",
+      "severity": "strong",
+      "re": "\\b(in today'?s (fast[- ]paced|digital|modern|ever[- ]changing) (world|age|landscape)|in the (digital|modern) age|now more than ever)\\b",
+      "hint": "A stock opener. Start with what happened to you."
+    },
+    {
+      "id": "en-open-question",
+      "family": "stock opener",
+      "severity": "medium",
+      "re": "\\b(have you ever wondered|picture this|imagine a world|let'?s (be honest|face it)|ever feel like)\\b",
+      "hint": "A set-up question nobody asked. Say the thing."
+    },
+    {
+      "id": "en-open-announce",
+      "family": "stock opener",
+      "severity": "strong",
+      "re": "\\b(in this (article|post|thread|guide),? (we|i)('ll| will| are going to)|let'?s (dive|jump) (in|into)|without further ado|buckle up)\\b",
+      "hint": "Announcing the post instead of writing it. Cut the line."
+    },
+    {
+      "id": "en-close",
+      "family": "stock closer",
+      "severity": "strong",
+      "re": "\\b(in conclusion|to sum (it )?up|i hope (this|you found this) (helps|helpful)|happy (building|coding|creating)!?|the (future|possibilities) (is|are) (bright|endless))\\b",
+      "hint": "A stock closer. End on the last real thing, or one plain next step."
+    },
+    {
+      "id": "en-close-engage",
+      "family": "stock closer",
+      "severity": "medium",
+      "re": "\\b(what do you think\\?|let me know in the comments|drop a comment|smash (that|the) like)\\b",
+      "hint": "Engagement bait. One real question about the topic works better."
+    },
+    {
+      "id": "en-words-ornate",
+      "family": "machine words",
+      "severity": "strong",
+      "re": "\\b(delv(e|es|ed|ing)|tapestry|testament to|realm of|ever[- ]evolving|intricac(y|ies)|meticulous(ly)?|bustling|vibrant|unwavering|paramount)\\b",
+      "hint": "Words people rarely say out loud. Use the plain one."
+    },
+    {
+      "id": "en-words-hype",
+      "family": "hype",
+      "severity": "strong",
+      "re": "\\b(game[- ]chang(er|ing)|revolutioni[sz](e|es|ed|ing)|supercharg(e|es|ed|ing)|unleash(es|ed|ing)?|cutting[- ]edge|next[- ]level|seamless(ly)?|effortless(ly)?|mind[- ]blowing|groundbreaking)\\b",
+      "hint": "Hype. Show what it did with a number or a scene from the source."
+    },
+    {
+      "id": "en-words-business",
+      "family": "hype",
+      "severity": "medium",
+      "re": "\\b(leverag(e|es|ed|ing)|harness(es|ed|ing)? the|empower(s|ed|ing)?|elevat(e|es|ed|ing) your|unlock(s|ed|ing)? (the|your|new)|streamlin(e|es|ed|ing)|robust|synergy|landscape|journey|navigat(e|ing) the)\\b",
+      "hint": "Office words. Name the actual action: 'use', 'help', 'save an hour'."
+    },
+    {
+      "id": "en-words-weight",
+      "family": "inflation",
+      "severity": "medium",
+      "re": "\\b(plays? a (crucial|pivotal|vital|key) role|crucial|pivotal|foster(s|ed|ing)?|bolster(s|ed|ing)?|underscor(e|es|ed|ing)|showcas(e|es|ed|ing))\\b",
+      "hint": "Inflated weight. Say what happened."
+    },
+    {
+      "id": "en-staging-not",
+      "family": "staging",
+      "severity": "strong",
+      "re": "\\b(it(?:'?s| is) not (just |only |merely )?(about )?[^.!?\\n]{1,40}[,;] (it(?:'?s| is)|but)|not (just|only|merely) [^.!?\\n]{1,40},? but (also )?)",
+      "hint": "The 'not X, but Y' reveal. Say Y."
+    },
+    {
+      "id": "en-staging-reveal",
+      "family": "staging",
+      "severity": "medium",
+      "re": "(^|[.!?]\\s+)(the (result|answer|secret|catch|best part|kicker)\\??|here'?s the (thing|kicker|catch|truth)|spoiler)[:?.]",
+      "hint": "A drum-roll line before the point. Just give the point."
+    },
+    {
+      "id": "en-signpost",
+      "family": "signposting",
+      "severity": "medium",
+      "re": "(^|[.!?]\\s+)(moreover|furthermore|additionally|ultimately|importantly|notably|consequently|in addition|that being said|with that in mind),\\s",
+      "hint": "Essay connectors. In a post, start the next sentence straight away.",
+      "minCount": 2
+    },
+    {
+      "id": "en-hedge",
+      "family": "hedging",
+      "severity": "medium",
+      "re": "\\b(it'?s (important|worth|crucial) (to note|noting|to remember)|it should be noted|arguably|it could be argued|generally speaking|to some extent)\\b",
+      "hint": "Hedges that add nothing. Say what you know."
+    },
+    {
+      "id": "en-vague-crowd",
+      "family": "vague source",
+      "severity": "medium",
+      "re": "\\b(experts (say|agree|believe)|studies (show|suggest)|research shows|many people (say|believe|think)|some would say)\\b",
+      "hint": "Who? The source has to name them, or cut it."
+    },
+    {
+      "id": "en-residue",
+      "family": "chat residue",
+      "severity": "strong",
+      "re": "\\b(as an ai\\b|as of my (last|knowledge)|certainly!|absolutely!|great question|here('?s| is) (a|the|your) (revised|rewritten|translated|polished) (version|post)|i hope this (email|message) finds you)",
+      "hint": "Left over from a chat window. Delete."
+    },
+    {
+      "id": "en-translated",
+      "family": "translated feel",
+      "severity": "medium",
+      "re": "\\b(through (this|the) (video|post|lecture),? (i|we|you)|regarding (the|this)|in regards? to|it is possible to|is able to be|is made by (the )?ai)\\b",
+      "hint": "Reads like a translation of Korean (~을 통해, ~에 대해, ~하는 것이 가능합니다). Use a plain verb: 'In this video I', 'you can'."
+    },
+    {
+      "id": "en-dear",
+      "family": "translated feel",
+      "severity": "medium",
+      "re": "\\b(dear (readers|everyone|viewers)|hello everyone,? (this is|i am|i'm))\\b",
+      "hint": "A spoken Korean greeting carried over. English posts start with the point."
+    }
+  ],
+  "any": [
+    {
+      "id": "emdash",
+      "family": "punctuation",
+      "severity": "strong",
+      "re": "[—―]",
+      "hint": "Long dash. Use a comma, a period or a colon."
+    },
+    {
+      "id": "emoji",
+      "family": "punctuation",
+      "severity": "medium",
+      "re": "(?![©®™])\\p{Extended_Pictographic}",
+      "hint": "Emoji in the text."
+    },
+    {
+      "id": "bold-pile",
+      "family": "formatting",
+      "severity": "medium",
+      "re": "\\*\\*[^*]{1,40}\\*\\*",
+      "hint": "Bold used as decoration. Keep one at most.",
+      "minCount": 3
+    },
+    {
+      "id": "corner",
+      "family": "punctuation",
+      "severity": "strong",
+      "re": "[「」『』]",
+      "hint": "Corner brackets are not English. Use plain quotes."
+    }
+  ]
+}

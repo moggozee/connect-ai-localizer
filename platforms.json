@@ -1,0 +1,106 @@
+{
+  "_about": "One entry per language and platform, in the same shape as connect-ai-writer's platforms.json, so the writer's own check runs the limits. 'verified': true means the number was read on the platform's own page on 'checked'; false means it came from other sites, from the writer kit or from use, so look again before you rely on it. Copy this file into your run folder to change a number or add a platform.",
+  "en": {
+    "x": {
+      "name": "X (English)", "lang": "en", "kind": "chain", "count": "x-weighted", "maxChars": 280, "maxImages": 4, "minImages": 1, "maxParts": 6,
+      "image": {"w": 1600, "h": 900, "ratio": "16:9"}, "tags": {"max": 1, "style": "hashtag"},
+      "compose": "https://x.com/compose/post",
+      "tone": "Short, first person, contractions. The first post carries the whole point; the rest of the thread is the how. One hashtag at most, or none. No 'Thread:' or a counter in the first line unless you always do that.",
+      "hook": {"firstLineMax": 90},
+      "verified": true, "checked": "2026-11-25",
+      "source": "280 weighted characters, Latin letters count 1: docs.x.com/fundamentals/counting-characters. 4 images: X help center (news sites report a higher media limit in November 2026; 4 is the safe number)."
+    },
+    "linkedin": {
+      "name": "LinkedIn (English)", "lang": "en", "kind": "single", "count": "chars", "maxChars": 3000, "maxImages": 20, "minImages": 1,
+      "image": {"w": 1200, "h": 1200, "ratio": "1:1"}, "tags": {"max": 3, "style": "hashtag"},
+      "compose": "https://www.linkedin.com/feed/?shareActive=true",
+      "tone": "First person, plain, a little more work-like than X. About two lines show before 'see more', so the point goes there. Short paragraphs, but not one sentence per line all the way down. Up to three hashtags at the very end.",
+      "hook": {"firstLineMax": 150},
+      "verified": true, "checked": "2026-11-24",
+      "source": "3,000 characters: LinkedIn Help (read for connect-ai-writer on 2026-11-24)."
+    },
+    "substack": {
+      "name": "Substack", "lang": "en", "kind": "article", "count": "chars", "maxChars": 100000, "minChars": 1200, "maxImages": 30, "minImages": 1,
+      "image": {"w": 1456, "h": 816, "ratio": "16:9"}, "tags": {"max": 4, "style": "words"},
+      "compose": "https://substack.com/",
+      "tone": "A letter to people who subscribed to you. '# Title', then a 'subtitle:' line that adds to the title. Warm, personal, one idea carried all the way. Headings only if it is long. End with what you are doing next, not a summary.",
+      "subtitle": true,
+      "verified": false, "checked": "2026-11-25",
+      "source": "No documented title or subtitle limit found. Tags: Substack's own office-hours post says most posts use 1 to 4; 4 here is our guide. minChars is our own guide."
+    },
+    "medium": {
+      "name": "Medium (English)", "lang": "en", "kind": "article", "count": "chars", "maxChars": 100000, "minChars": 1500, "maxImages": 30, "minImages": 1,
+      "image": {"w": 1400, "h": 788, "ratio": "16:9"}, "tags": {"max": 5, "style": "words"},
+      "compose": "https://medium.com/new-story",
+      "tone": "A story, not a press release. '# Title' plus a 'subtitle:' line. Short paragraphs, a few '## ' headings, pictures between them. Up to five topics (tags) that readers search for.",
+      "subtitle": true,
+      "verified": true, "checked": "2026-11-25",
+      "source": "5 topics: help.medium.com (Tags article). No title or subtitle limit documented. minChars is our own guide."
+    },
+    "reddit": {
+      "name": "Reddit", "lang": "en", "kind": "article", "count": "chars", "maxChars": 40000, "maxImages": 20, "minImages": 0,
+      "image": {"w": 1200, "h": 900, "ratio": "4:3"}, "tags": {"max": 0, "style": "none"},
+      "titleMax": 300,
+      "compose": "https://www.reddit.com/submit",
+      "tone": "Write as a member, not a brand. Title says plainly what you made or found. Body: what you tried, what happened, what you are unsure about, and one honest question. No hashtags, no marketing words. Read the subreddit's rules first; many do not allow links to your own things.",
+      "verified": false, "checked": "2026-11-25",
+      "source": "Title 300 and body 40,000 characters: widely reported, no Reddit-owned page found."
+    }
+  },
+  "ja": {
+    "note": {
+      "name": "note", "lang": "ja", "kind": "article", "count": "chars", "maxChars": 50000, "minChars": 600, "maxImages": 30, "minImages": 1,
+      "image": {"w": 1280, "h": 670, "ratio": "1.91:1"}, "tags": {"max": 10, "style": "hashtag"},
+      "compose": "https://note.com/notes/new",
+      "tone": "A personal essay in です/ます. Open with your own scene, not a summary. Short paragraphs and generous line breaks; '## ' headings only for a longer piece. A header picture at the top. Hashtags at the end.",
+      "verified": false, "checked": "2026-11-25",
+      "source": "No official hashtag or title limit found (help-note.com could not be read). 10 hashtags and minChars are our own guide (Japanese letters carry about twice what Latin letters do, so 600 here is close to 1,200 in English)."
+    },
+    "zenn": {
+      "name": "Zenn", "lang": "ja", "kind": "article", "count": "chars", "maxChars": 80000, "minChars": 800, "maxImages": 30, "minImages": 1,
+      "image": {"w": 1200, "h": 630, "ratio": "1.91:1"}, "tags": {"max": 5, "style": "words"},
+      "compose": "https://zenn.dev/dashboard",
+      "tone": "A technical article for developers (type: tech) or an idea piece (type: idea). です/ます or だ/である, one of them all the way. Concrete steps and real commands in code blocks; no marketing. 'tags:' are the topics, lowercase like 'nodejs', 'ai'. Zenn asks for one emoji as the article icon in its editor; pick it there.",
+      "verified": true, "checked": "2026-11-25",
+      "source": "Front matter (title, emoji, type tech/idea, topics, published): zenn.dev/zenn/articles/zenn-cli-guide. The guide gives 5 topics for books; 5 for articles is common use, not documented."
+    },
+    "x": {
+      "name": "X (日本語)", "lang": "ja", "kind": "chain", "count": "x-weighted", "maxChars": 280, "maxImages": 4, "minImages": 1, "maxParts": 6,
+      "image": {"w": 1600, "h": 900, "ratio": "16:9"}, "tags": {"max": 1, "style": "hashtag"},
+      "compose": "https://x.com/compose/post",
+      "tone": "Japanese letters count 2, so a post holds about 140 of them. Short, です/ます but light, line breaks between thoughts. The first post carries the point. Hashtags are rare on Japanese X; one at most.",
+      "hook": {"firstLineMax": 40},
+      "verified": true, "checked": "2026-11-25",
+      "source": "280 weighted characters, Japanese (CJK) counts 2: docs.x.com/fundamentals/counting-characters. 4 images: X help center."
+    }
+  },
+  "es": {
+    "x": {
+      "name": "X (español)", "lang": "es", "kind": "chain", "count": "x-weighted", "maxChars": 280, "maxImages": 4, "minImages": 1, "maxParts": 6,
+      "image": {"w": 1600, "h": 900, "ratio": "16:9"}, "tags": {"max": 1, "style": "hashtag"},
+      "compose": "https://x.com/compose/post",
+      "tone": "Tú, short and warm, like talking to a friend who also makes content. Open questions with ¿ and exclamations with ¡. The first post carries the point.",
+      "hook": {"firstLineMax": 90},
+      "verified": true, "checked": "2026-11-25",
+      "source": "280 weighted characters, Latin letters (with accents) count 1: docs.x.com/fundamentals/counting-characters. 4 images: X help center."
+    },
+    "linkedin": {
+      "name": "LinkedIn (español)", "lang": "es", "kind": "single", "count": "chars", "maxChars": 3000, "maxImages": 20, "minImages": 1,
+      "image": {"w": 1200, "h": 1200, "ratio": "1:1"}, "tags": {"max": 3, "style": "hashtag"},
+      "compose": "https://www.linkedin.com/feed/?shareActive=true",
+      "tone": "Tú (or ustedes for everyone), first person, plain and a little more work-like. The point in the first two lines. Up to three hashtags at the end.",
+      "hook": {"firstLineMax": 150},
+      "verified": true, "checked": "2026-11-24",
+      "source": "3,000 characters: LinkedIn Help (read for connect-ai-writer on 2026-11-24)."
+    },
+    "medium": {
+      "name": "Medium (español)", "lang": "es", "kind": "article", "count": "chars", "maxChars": 100000, "minChars": 1500, "maxImages": 30, "minImages": 1,
+      "image": {"w": 1400, "h": 788, "ratio": "16:9"}, "tags": {"max": 5, "style": "words"},
+      "compose": "https://medium.com/new-story",
+      "tone": "A story in first person. '# Title' (only the first word capitalised) plus a 'subtitle:' line. Short paragraphs, a few '## ' headings, pictures between them. Up to five topics.",
+      "subtitle": true,
+      "verified": true, "checked": "2026-11-25",
+      "source": "5 topics: help.medium.com (Tags article). minChars is our own guide."
+    }
+  }
+}

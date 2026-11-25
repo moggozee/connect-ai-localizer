@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국어 글을 세 나라 말로 · connect-ai-localizer 교재</title>
+<meta name="description" content="CONNECT AI LAB 현지화 직원 connect-ai-localizer 교재. 복사해서 붙여 넣는 프롬프트 7개로 설치, 데모, 내 글 현지화, 언어별 말투표, AI 티 지우기, 원어민 읽기, 플랫폼 바꾸기까지.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Same shape as the other CONNECT AI LAB textbooks: white page, dark ink, gold #D6892A for squares, lines and buttons,
+ * small gold text #8A5410, square corners, 1px lines, mono labels, a copy button on every prompt. */
+:root{--bg:#FFFFFF;--bg2:#F7F5F0;--well:#F3EFE7;--ink:#111214;--text:#2A2C30;--muted:#5B5E66;--line:rgba(17,18,20,.12);--line2:rgba(17,18,20,.22);
+--gold:#D6892A;--gold-ink:#8A5410;--gold-dim:rgba(214,137,42,.55);--gold-wash:rgba(214,137,42,.10);
+--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP","Segoe UI",sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.shell{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--gold-ink)}h1,h2,h3,p{margin:0}h1,h2,h3,p,li,span{word-break:keep-all}
+code{font:500 .86em/1.5 var(--mono);background:var(--well);color:var(--ink);padding:1px 6px;overflow-wrap:anywhere;word-break:break-all}
+b{color:var(--ink);font-weight:650}
+.label{display:flex;align-items:center;gap:10px;font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink)}
+.label::before{content:"";width:9px;height:9px;background:var(--gold);flex:none}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:600 13px/1 var(--mono);letter-spacing:.2em;color:var(--ink);text-decoration:none}
+.langs button{font:600 13px/1 var(--sans);border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:9px 14px;min-height:40px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{padding-top:64px;padding-bottom:40px}
+.hero h1{font-weight:300;font-size:clamp(40px,8vw,88px);line-height:1.1;color:var(--ink);letter-spacing:-.04em;margin:22px 0 18px}
+.hero p{font-size:19px;color:var(--muted);max-width:720px}
+.shot{margin:34px 0 0;border:1px solid var(--line2)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,4vw,32px);line-height:1.3;color:var(--ink);margin:12px 0 12px;font-weight:700}
+section > .shell > p{color:var(--text);max-width:760px;margin:0 0 14px}
+.pc{border:1px solid var(--line2);background:var(--bg2);margin:18px 0 0}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.pc-n{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--gold-ink)}
+.pc pre{margin:0;padding:16px 18px;white-space:pre-wrap;font:500 15.5px/1.7 var(--sans);color:var(--ink)}
+.copy{display:inline-flex;align-items:center;justify-content:center;min-width:84px;min-height:44px;padding:8px 16px;border:1px solid var(--gold);background:var(--gold);color:#120C04;font:700 14px/1 var(--sans);cursor:pointer}
+.copy.done{background:var(--bg);color:var(--gold-ink);border-color:var(--gold-dim)}
+.see{margin:14px 0 0;padding:12px 16px;border-left:2px solid var(--gold);background:var(--gold-wash);font-size:15.5px}
+table{border-collapse:collapse;width:100%;margin:16px 0 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--well);color:var(--ink);font-weight:650}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:14.5px}
+footer img{width:72px;height:72px;object-fit:cover;float:left;margin:0 16px 8px 0}
+[data-l]{display:none}html[lang="ko"] [data-l="ko"],html[lang="en"] [data-l="en"]{display:revert}
+@media (max-width:640px){.hero{padding-top:40px;padding-bottom:28px}.hero p{font-size:17px}.pc pre{font-size:15px}th,td{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="brand" href="https://github.com/wonseokjung/connect-ai-localizer">CONNECT AI LAB</a>
+  <div class="langs" role="group" aria-label="language"><button type="button" data-set="ko" aria-pressed="true">한국어</button> <button type="button" data-set="en" aria-pressed="false">English</button></div>
+</div></header>
+
+<main>
+<div class="shell hero">
+  <span class="label">connect-ai-localizer · <span data-l="ko">교재</span><span data-l="en">textbook</span></span>
+  <h1><span data-l="ko">한국어 글 하나,<br>세 나라 말로</span><span data-l="en">One Korean post,<br>three languages</span></h1>
+  <p data-l="ko">내가 쓴 한국어 글이나 영상 자막을 영어, 일본어, 스페인어로 다시 써 주는 직원이에요. 번역기처럼 한 줄씩 옮기는 게 아니라 그 나라 사람이 쓴 것처럼 새로 쓰고, 숫자랑 이름은 원문 그대로 지켜요. 아래 프롬프트를 순서대로 복사해서 에이전트한테 붙여 넣으시면 돼요.</p>
+  <p data-l="en">An employee that writes your Korean post or your video's subtitles again in English, Japanese and Spanish. Not line by line like a translator: written fresh, the way someone from that country would write it, with every number and name kept as in your Korean. Copy the prompts below, in order, into your agent.</p>
+  <div class="shot"><img src="../showcase/preview.jpg" alt="Korean source next to six drafts" loading="lazy"></div>
+</div>
+
+<section><div class="shell">
+  <span class="label">Step 1</span>
+  <h2 data-l="ko">설치하기</h2><h2 data-l="en">Install</h2>
+  <p data-l="ko">에이전트(Claude Code, Codex, Antigravity, Cursor) 채팅창에 붙여 넣으세요. 미리 깔아 둘 건 Node.js 20.19 이상 하나예요.</p>
+  <p data-l="en">Paste it into your agent's chat (Claude Code, Codex, Antigravity, Cursor). The only thing to install first is Node.js 20.19 or newer.</p>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 1</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">이거 설치해 줘. npx github:wonseokjung/connect-ai-localizer install-skill</pre><pre data-l="en">Install this: npx github:wonseokjung/connect-ai-localizer install-skill</pre></div>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 2</span>
+  <h2 data-l="ko">데모부터 보기</h2><h2 data-l="en">See the demo first</h2>
+  <p data-l="ko">새 채팅을 열고 이렇게 말해 보세요. 제 글쓰기 직원 소개글이 영어, 일본어, 스페인어로 나와 있는 화면이 열려요.</p>
+  <p data-l="en">Open a new chat and say this. A page opens with my writing-employee post in English, Japanese and Spanish.</p>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 2</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">connect-ai-localizer 데모 돌려서 결과 화면 열어 줘.</pre><pre data-l="en">Run the connect-ai-localizer demo and open the page.</pre></div>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 3</span>
+  <h2 data-l="ko">내 글을 현지화하기</h2><h2 data-l="en">Localize your own post</h2>
+  <p data-l="ko">글이랑 그 영상 자막을 같이 주시는 게 제일 좋아요. 글은 이야기 흐름이고, 자막에는 내가 말한 숫자가 다 있거든요.</p>
+  <p data-l="en">Give the post and that video's subtitles together. The post is the story; the subtitles have every number you said.</p>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 3</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">이 글이랑 자막으로 영어, 일본어, 스페인어 글 써 줘. 영어는 링크드인이랑 X, 일본어는 note랑 X, 스페인어는 링크드인이랑 X로. 검사까지 하고 결과 화면 열어 줘.
+(글 파일, 자막 파일을 여기에 끌어다 놓기)</pre><pre data-l="en">Write this post and these subtitles in English, Japanese and Spanish: English for LinkedIn and X, Japanese for note and X, Spanish for LinkedIn and X. Check them and open the page.
+(drag the post file and the subtitle file here)</pre></div>
+  <p class="see" data-l="ko">결과 폴더에 <code>lock.md</code>가 있어요. 원문 한 줄 한 줄에 번호가 붙어 있고, 글에 쓸 수 있는 숫자랑 이름이 정리돼 있어요. 원문에 없는 숫자가 들어가면 검사에서 걸려요.</p>
+  <p class="see" data-l="en">The run folder has <code>lock.md</code>: every Korean line numbered, with the numbers and names a post may use. A number the source does not have fails the check.</p>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 4</span>
+  <h2 data-l="ko">언어별 내 말투표</h2><h2 data-l="en">Your voice, per language</h2>
+  <p data-l="ko">내 라이브나 강의 자막 몇 개를 주면, 내 한국어 말버릇을 그 나라 말 습관으로 옮긴 말투표를 언어마다 만들어 줘요. 일본어는 です/ます, 스페인어는 tú가 기본이에요.</p>
+  <p data-l="en">Give a few of your live or lecture subtitles, and it makes a voice sheet per language that carries your Korean habits into that language's habits. Japanese defaults to です/ます, Spanish to tú.</p>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 4</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">내 라이브 자막 세 개로 영어, 일본어, 스페인어 말투표 만들어 줘. 앞으로 현지화할 때 이걸로 써 줘.</pre><pre data-l="en">Make English, Japanese and Spanish voice sheets from these three live subtitles, and use them whenever you localize.</pre></div>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 5</span>
+  <h2 data-l="ko">번역 티, AI 티 지우기</h2><h2 data-l="en">Remove the translated feel</h2>
+  <p data-l="ko">언어마다 AI 티 목록이 따로 있어요. 고친 다음에는 숫자, 인용, 이름이 하나도 안 바뀌었는지까지 봐 줘요.</p>
+  <p data-l="en">Each language has its own list of tells. After the rewrite it also proves no number, quote or name changed.</p>
+  <table><tr><th data-l="ko">언어</th><th data-l="en">Language</th><th data-l="ko">이런 게 걸려요</th><th data-l="en">What gets marked</th></tr>
+  <tr><td>日本語</td><td>いかがでしたか, と言えるでしょう, することができます, <span data-l="ko">같은 ます로 세 번 연속</span><span data-l="en">the same ます three times in a row</span></td></tr>
+  <tr><td>Español</td><td>En el mundo actual, Es importante destacar, <span data-l="ko">¿ 없는 물음표, tú 글 속 usted</span><span data-l="en">a question without ¿, usted in a tú post</span></td></tr>
+  <tr><td>English</td><td>In today's fast-paced world, delve, game-changer, <span data-l="ko">줄임말이 하나도 없는 글</span><span data-l="en">no contractions at all</span></td></tr></table>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 5</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">이 일본어 글 번역 티 안 나게 고쳐 줘. 숫자랑 이름은 그대로 두고, 고치기 전후 비교 화면도 보여 줘.</pre><pre data-l="en">Make this Japanese post stop reading like a translation. Keep every number and name, and show me the before and after page.</pre></div>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 6</span>
+  <h2 data-l="ko">원어민한테 한 번 더 읽히기</h2><h2 data-l="en">A second native read</h2>
+  <p data-l="ko">글을 쓴 AI 말고 다른 AI나 원어민 친구한테 보여 줄 질문지를 만들어 줘요. 뜻이 바뀐 데, 어색한 데를 짚고 한국어로 다시 옮겨 주니까 내가 한 말이랑 바로 비교할 수 있어요. 데모에서는 일본어 9개, 스페인어 6개가 나와서 고치고 다시 통과했어요.</p>
+  <p data-l="en">It makes a prompt for a reader that did not write the drafts, another AI or a native friend. It points out changed meaning and stiff lines and back-translates into Korean, so you can compare with what you said. In the demo it found 9 things in Japanese and 6 in Spanish; after the fixes both passed.</p>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 6</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">원어민 읽기 해 줘. 내가 쓰는 다른 AI한테 질문지를 보여 주고, 답을 저장해서 고칠 거 고친 다음에 검사 다시 해 줘.</pre><pre data-l="en">Do the second native read: show the prompt to the other AI I use, save its answer, fix what it found and check again.</pre></div>
+</div></section>
+
+<section><div class="shell">
+  <span class="label">Step 7</span>
+  <h2 data-l="ko">다른 플랫폼으로도</h2><h2 data-l="en">More platforms</h2>
+  <table><tr><th>English</th><td>X, LinkedIn, Substack, Medium, Reddit</td></tr><tr><th>日本語</th><td>note, Zenn, X</td></tr><tr><th>Español</th><td>X, LinkedIn, Medium</td></tr></table>
+  <div class="pc"><div class="pc-top"><span class="pc-n">PROMPT 7</span><button class="copy" type="button">복사</button></div>
+  <pre data-l="ko">같은 글로 영어는 Substack이랑 Reddit, 일본어는 Zenn 글도 써 줘.</pre><pre data-l="en">From the same post, also write English for Substack and Reddit, and Japanese for Zenn.</pre></div>
+  <p class="see" data-l="ko">올리는 건 안 해요. 붙여 넣을 글(<code>.paste.txt</code>)까지만 만들고, 게시는 여러분들이 직접 누르시는 거예요.</p>
+  <p class="see" data-l="en">It never posts. It stops at paste-ready text (<code>.paste.txt</code>); posting is your click.</p>
+</div></section>
+</main>
+
+<footer><div class="shell">
+  <img src="../brand/jay.jpg" alt="AI Mentor Jay">
+  <p data-l="ko"><b>만든 사람: AI 멘토 제이</b> · CONNECT AI LAB. AI 직원을 하나씩 오픈소스로 만들고 있어요. 한국어 글은 <a href="https://github.com/wonseokjung/connect-ai-writer">connect-ai-writer</a>가 쓰고, 이 직원이 세 나라 말로 옮겨요. 만드는 법은 <a href="https://www.youtube.com/@CONNECT-AI-LAB">유튜브</a>랑 <a href="https://www.aicitybuilders.com/vibecoding">비주얼 바이브코딩</a>에서 보여 드려요.</p>
+  <p data-l="en"><b>Made by AI Mentor Jay</b> · CONNECT AI LAB. I build AI employees in the open, one by one. <a href="https://github.com/wonseokjung/connect-ai-writer">connect-ai-writer</a> writes the Korean; this one carries it into three languages. I show how on <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> and in <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a>.</p>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(l) {
+    root.lang = l;
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    document.querySelectorAll('.copy').forEach(function (b) { if (!b.classList.contains('done')) b.textContent = l === 'en' ? 'Copy' : '복사'; });
+    try { history.replaceState(null, '', l === 'en' ? '?lang=en' : location.pathname); } catch (e) {}
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  set(q === 'en' ? 'en' : 'ko');
+  document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = b.closest('.pc').querySelector('pre[data-l="' + root.lang + '"]');
+      var text = pre ? pre.textContent : '';
+      var done = function () { b.classList.add('done'); b.textContent = root.lang === 'en' ? 'Copied' : '복사됨'; setTimeout(function () { b.classList.remove('done'); b.textContent = root.lang === 'en' ? 'Copy' : '복사'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+    });
+  });
+})();
+</script>
+</body>
+</html>

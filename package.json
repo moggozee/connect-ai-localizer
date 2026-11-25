@@ -1,0 +1,39 @@
+{
+  "name": "connect-ai-localizer",
+  "version": "0.1.0",
+  "description": "Your AI localization employee: takes your Korean post or your video's Korean subtitles and writes posts in English, Japanese and Spanish that read as if a native writer wrote them. Re-written, not translated: a voice sheet per language from your own Korean voice, our own AI-tell lists for each language, platform rules for X, LinkedIn, Substack, Medium, Reddit, note and Zenn, a fact lock that holds every number, name, quote and up/down word to the Korean source, and a second native read. Saves drafts only, never posts.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "CONNECT AI LAB",
+  "bin": {
+    "connect-ai-localizer": "bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "demo": "node bin/cli.mjs demo"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "connect-ai-writer": "github:wonseokjung/connect-ai-writer#5a1b023695d41022b2c5f06a2397bec6f48e5cd5"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "skill/",
+    "tells/",
+    "examples/",
+    "tests/",
+    "platforms.json",
+    "rules.json",
+    "names.json",
+    "docs/guide.md",
+    "docs/guide.ko.md",
+    "NOTICE.md",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "keywords": ["localization", "translation", "japanese", "spanish", "english", "x", "linkedin", "substack", "medium", "reddit", "note", "zenn", "humanizer", "fact-check", "agent-skill", "claude-code", "codex", "connect-ai-lab"]
+}

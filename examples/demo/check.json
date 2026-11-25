@@ -1,0 +1,109 @@
+{
+  "checked": "2026-11-25T00:42:03.882Z",
+  "fails": 0,
+  "warns": 0,
+  "results": [
+    {
+      "lang": "en",
+      "key": "linkedin",
+      "file": "en/linkedin.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 1141,
+          "sentences": 18,
+          "meanLength": 13,
+          "spread": 66,
+          "unit": "words"
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "key": "x",
+      "file": "en/x.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 650,
+          "sentences": 14,
+          "meanLength": 8,
+          "spread": 65,
+          "unit": "words"
+        }
+      }
+    },
+    {
+      "lang": "ja",
+      "key": "note",
+      "file": "ja/note.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 694,
+          "sentences": 21,
+          "meanLength": 28,
+          "spread": 45,
+          "unit": "letters"
+        }
+      }
+    },
+    {
+      "lang": "ja",
+      "key": "x",
+      "file": "ja/x.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 379,
+          "sentences": 13,
+          "meanLength": 27,
+          "spread": 47,
+          "unit": "letters"
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "key": "linkedin",
+      "file": "es/linkedin.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 1276,
+          "sentences": 18,
+          "meanLength": 13,
+          "spread": 51,
+          "unit": "words"
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "key": "x",
+      "file": "es/x.md",
+      "findings": [],
+      "tells": {
+        "score": 0,
+        "grade": "sounds like a person",
+        "stats": {
+          "chars": 771,
+          "sentences": 14,
+          "meanLength": 10,
+          "spread": 58,
+          "unit": "words"
+        }
+      }
+    }
+  ]
+}

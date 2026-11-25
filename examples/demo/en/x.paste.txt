@@ -1,0 +1,23 @@
+Every video I film comes with homework.
+A Threads post, a Naver Blog post, an X post. Each with its own rules.
+
+So I built a writing employee to do it.
+
+---
+
+Threads: 500 characters per post.
+X: 280, but every Korean letter counts as 2, so in Korean it's really about 140.
+
+It keeps count for me.
+
+---
+
+The pictures come from real material only: sharp frames from the video, quote cards in my own words, screenshots of my page.
+
+No made-up people, screens or numbers. Ever.
+
+---
+
+The voice matters most. It learns mine from my transcripts first, then writes.
+
+When it's done, it checks its work and stops right at the post button. I press it myself.

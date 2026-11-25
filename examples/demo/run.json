@@ -1,0 +1,39 @@
+{
+  "kind": "localize",
+  "title": "Why I made a writing employee",
+  "sources": [
+    "source/threads.ko.md",
+    "source/sample.srt"
+  ],
+  "langs": [
+    "en",
+    "ja",
+    "es"
+  ],
+  "platforms": {
+    "en": [
+      "linkedin",
+      "x"
+    ],
+    "ja": [
+      "note",
+      "x"
+    ],
+    "es": [
+      "linkedin",
+      "x"
+    ]
+  },
+  "registers": {
+    "en": "plain",
+    "ja": "desu-masu",
+    "es": "tu"
+  },
+  "langNames": {
+    "en": "English",
+    "ja": "Japanese",
+    "es": "Spanish"
+  },
+  "voice": "a try-out sheet from the source subtitles",
+  "created": "2026-11-25T00:26:44.341Z"
+}

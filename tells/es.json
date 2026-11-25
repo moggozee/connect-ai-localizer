@@ -1,0 +1,181 @@
+{
+  "_about": "Spanish tells: what makes a post read as machine-written or machine-translated (from Korean or English). Written from scratch by CONNECT AI LAB for this kit (MIT + Commons Clause, see LICENSE); no list was copied. strong = almost always a tell, medium = a tell when it piles up (minCount = how many before it counts). Copy this file into your run folder as tells.es.json to change it.",
+  "lang": "es",
+  "patterns": [
+    {
+      "id": "es-open-world",
+      "family": "apertura de plantilla",
+      "severity": "strong",
+      "re": "\\b(en el mundo (actual|de hoy|digital)|en la era (digital|actual|de la ia)|en el panorama actual|en un mundo cada vez m[aá]s)",
+      "hint": "Stock opener. Start with your own scene: 'Cada vez que grabo un video...'"
+    },
+    {
+      "id": "es-open-question",
+      "family": "apertura de plantilla",
+      "severity": "medium",
+      "re": "¿(alguna vez te has preguntado|te imaginas|sab[ií]as que)",
+      "hint": "A set-up question nobody asked. Say the thing."
+    },
+    {
+      "id": "es-open-announce",
+      "family": "apertura de plantilla",
+      "severity": "strong",
+      "re": "\\b(en este (art[ií]culo|post|hilo|video),? (te (contar[eé]|explicar[eé]|mostrar[eé])|vamos a|exploraremos|veremos)|sin m[aá]s pre[aá]mbulos|sumerj[aá]monos|vamos a sumergirnos|ad[eé]ntrate)\\b",
+      "hint": "Announcing the post instead of writing it. Cut the line."
+    },
+    {
+      "id": "es-close",
+      "family": "cierre de plantilla",
+      "severity": "strong",
+      "re": "(\\ben conclusi[oó]n|\\bespero que (te|les) (haya|hayan) (sido [uú]til|servido|gustado)|¡no te lo pierdas!|\\bel futuro es (brillante|ahora)|\\blas posibilidades son infinitas)",
+      "hint": "Stock closer. End on the last real point or one plain next step."
+    },
+    {
+      "id": "es-close-soft",
+      "family": "cierre de plantilla",
+      "severity": "medium",
+      "re": "\\b(en resumen|en definitiva|en pocas palabras|recuerda que)\\b",
+      "hint": "Summary closer. A post this short does not need one."
+    },
+    {
+      "id": "es-filler",
+      "family": "relleno",
+      "severity": "strong",
+      "re": "\\b(es importante (destacar|se[nñ]alar|mencionar|tener en cuenta)|cabe (destacar|mencionar|se[nñ]alar|resaltar)|vale la pena (mencionar|destacar)|sin lugar a dudas|sin duda alguna)\\b",
+      "hint": "Filler that announces importance. Say the important thing."
+    },
+    {
+      "id": "es-role",
+      "family": "inflado",
+      "severity": "medium",
+      "re": "\\b(juega(n)? un (papel|rol) (crucial|fundamental|clave|esencial|importante)|es fundamental|es crucial|es esencial)\\b",
+      "hint": "Inflated weight. Say what it does."
+    },
+    {
+      "id": "es-hype",
+      "family": "exageraci[oó]n",
+      "severity": "strong",
+      "re": "\\b(revolucionari[oa]s?|revolucionar|transformador(a|es)?|sin precedentes|de vanguardia|cambia(r)? las reglas del juego|un antes y un despu[eé]s|llevar(lo)? al siguiente nivel|desbloquea(r)?|potencia(r)? al m[aá]ximo)\\b",
+      "hint": "Hype. Show it with a number or a scene from the source."
+    },
+    {
+      "id": "es-hype-soft",
+      "family": "exageraci[oó]n",
+      "severity": "medium",
+      "re": "\\b(potente|poderos[oa]|incre[ií]ble|fascinante|innovador(a|es)?|sinergia|eficiente(mente)?|optimizar|maximizar)\\b",
+      "hint": "Soft hype. Name what actually changed.",
+      "minCount": 2
+    },
+    {
+      "id": "es-calque",
+      "family": "calco",
+      "severity": "strong",
+      "re": "\\b(aplicar (para|a) (un|una|el|la) (trabajo|puesto|beca)|hace(r)? sentido|en base a|jugar un rol)\\b",
+      "hint": "Calque from English. 'aplicar para' → 'solicitar', 'hace sentido' → 'tiene sentido', 'en base a' → 'con base en'."
+    },
+    {
+      "id": "es-calque-soft",
+      "family": "calco",
+      "severity": "medium",
+      "re": "\\b(a nivel de|a trav[eé]s de este (video|post|art[ií]culo)|con respecto a|en relaci[oó]n a|es posible (hacer|crear|escribir))\\b",
+      "hint": "Stiff joints from translation (also from Korean ~을 통해, ~에 대해). Use a plain verb.",
+      "minCount": 2
+    },
+    {
+      "id": "es-passive",
+      "family": "calco",
+      "severity": "medium",
+      "re": "\\b(fue|fueron|es|son|ser[aá]n?) (cread[oa]s?|escrit[oa]s?|generad[oa]s?|hech[oa]s?|desarrollad[oa]s?) por\\b",
+      "hint": "English-style passive. Put the doer first: 'La IA escribió...'"
+    },
+    {
+      "id": "es-staging-not",
+      "family": "efecto",
+      "severity": "strong",
+      "re": "\\bno (es )?(solo|s[oó]lo|simplemente|[uú]nicamente) [^.!?\\n]{1,40},? (sino|es)\\b",
+      "hint": "The 'not just X, but Y' reveal. Say Y."
+    },
+    {
+      "id": "es-staging-reveal",
+      "family": "efecto",
+      "severity": "medium",
+      "re": "(^|[.!?]\\s+)(¿)?(el resultado|la respuesta|el secreto|lo mejor|la clave)(\\?)?[:?]",
+      "hint": "A drum-roll line. Give the point first."
+    },
+    {
+      "id": "es-connector",
+      "family": "conectores en fila",
+      "severity": "medium",
+      "re": "(^|[.!?]\\s+)(adem[aá]s|asimismo|por otro lado|en primer lugar|por [uú]ltimo|por lo tanto|no obstante|cabe a[nñ]adir),\\s",
+      "hint": "Essay connectors pile up. Start the sentence straight away.",
+      "minCount": 2
+    },
+    {
+      "id": "es-vague-crowd",
+      "family": "fuente vaga",
+      "severity": "medium",
+      "re": "\\b(los expertos (dicen|afirman|coinciden)|los estudios (muestran|demuestran)|muchas personas (piensan|creen))\\b",
+      "hint": "Who? The source has to name them, or cut it."
+    },
+    {
+      "id": "es-residue",
+      "family": "restos del chat",
+      "severity": "strong",
+      "re": "(\\bcomo (una )?ia,|¡claro!|¡por supuesto!|\\baqu[ií] (tienes|est[aá]) (la|el|tu) (versi[oó]n|traducci[oó]n))",
+      "hint": "Left over from a chat window. Delete."
+    },
+    {
+      "id": "es-open-q",
+      "family": "tipograf[ií]a",
+      "severity": "medium",
+      "re": "(^|[.!?…]\\s+|\\n)[A-ZÁÉÍÓÚÑa-záéíóúñ][^¿.!?\\n]{2,80}\\?",
+      "hint": "A question without the opening ¿. Native writing opens it: '¿Te pasa lo mismo?'"
+    },
+    {
+      "id": "es-open-excl",
+      "family": "tipograf[ií]a",
+      "severity": "medium",
+      "re": "(^|[.!?…]\\s+|\\n)[A-ZÁÉÍÓÚÑa-záéíóúñ][^¡.!?\\n]{2,60}!",
+      "hint": "An exclamation without the opening ¡."
+    },
+    {
+      "id": "es-title-case",
+      "family": "tipograf[ií]a",
+      "severity": "medium",
+      "re": "^#{1,3}\\s+[A-ZÁÉÍÓÚÑ]\\p{Ll}+\\s+([A-ZÁÉÍÓÚÑ]\\p{Ll}*\\s+){1,}[A-ZÁÉÍÓÚÑ]",
+      "hint": "English Title Case in a Spanish heading. Only the first word (and names) take a capital.",
+      "flags": "gu"
+    }
+  ],
+  "any": [
+    {
+      "id": "emdash",
+      "family": "punctuation",
+      "severity": "strong",
+      "re": "[—―]",
+      "hint": "Long dash. Use a comma, a period or a colon."
+    },
+    {
+      "id": "emoji",
+      "family": "punctuation",
+      "severity": "medium",
+      "re": "(?![©®™])\\p{Extended_Pictographic}",
+      "hint": "Emoji in the text."
+    },
+    {
+      "id": "bold-pile",
+      "family": "formatting",
+      "severity": "medium",
+      "re": "\\*\\*[^*]{1,40}\\*\\*",
+      "hint": "Bold used as decoration. Keep one at most.",
+      "minCount": 3
+    },
+    {
+      "id": "corner",
+      "family": "punctuation",
+      "severity": "strong",
+      "re": "[「」『』]",
+      "hint": "Corner brackets are not Spanish. Use « » or plain quotes."
+    }
+  ]
+}

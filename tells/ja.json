@@ -1,0 +1,183 @@
+{
+  "_about": "Japanese tells: what makes a post read as machine-written or machine-translated (from Korean or English). Written from scratch by CONNECT AI LAB for this kit (MIT + Commons Clause, see LICENSE); no list was copied. strong = almost always a tell, medium = a tell when it piles up (minCount = how many before it counts). Copy this file into your run folder as tells.ja.json to change it.",
+  "lang": "ja",
+  "patterns": [
+    {
+      "id": "ja-close-how",
+      "family": "定型の締め",
+      "severity": "strong",
+      "re": "いかがでした(か|でしょうか)",
+      "hint": "The blog-template closer. End on your last real point, or one plain next step: 「まずは字幕ファイルを1つ入れてみてください。」"
+    },
+    {
+      "id": "ja-close-thanks",
+      "family": "定型の締め",
+      "severity": "strong",
+      "re": "参考になれば幸いです|最後までお読みいただき|最後まで読んでいただき|お役に立てれば(幸いです|嬉しいです)",
+      "hint": "Stock thank-you closer. Cut it; a short real line from you is enough."
+    },
+    {
+      "id": "ja-open-announce",
+      "family": "定型の書き出し",
+      "severity": "strong",
+      "re": "(この|本)(記事|投稿|ポスト|スレッド)では[^。\\n]{0,30}(解説|紹介|ご紹介|説明|まとめ)(します|していきます|しました)|について(解説|紹介|ご紹介)していきます",
+      "hint": "Announcing the post instead of writing it. Start with what happened: 「動画を1本撮ると、…」"
+    },
+    {
+      "id": "ja-open-today",
+      "family": "定型の書き出し",
+      "severity": "strong",
+      "re": "(現代|今日|昨今)の(デジタル)?社会において|急速に(変化|進化)する(現代|時代|世界)",
+      "hint": "A stock opener translated from English. Start with your own scene."
+    },
+    {
+      "id": "ja-say-can",
+      "family": "推量の重ね",
+      "severity": "strong",
+      "re": "と言える(でしょう|だろう)|と言っても過言ではない|と言えるのではないでしょうか",
+      "hint": "Self-judging hedge. If it is true, just say it."
+    },
+    {
+      "id": "ja-hedge-pile",
+      "family": "推量の重ね",
+      "severity": "medium",
+      "re": "(ではないでしょうか|かもしれません|と思われます|と考えられます)",
+      "hint": "Hedges pile up. Keep the ones you really mean.",
+      "minCount": 2
+    },
+    {
+      "id": "ja-hype",
+      "family": "誇張",
+      "severity": "strong",
+      "re": "革新的|画期的|ゲームチェンジャー|無限の可能性|新たな(地平|次元|時代)|次のレベル|圧倒的な|驚くべき|シームレス|劇的に",
+      "hint": "Hype. Show it with a number or a scene from the source."
+    },
+    {
+      "id": "ja-hype-soft",
+      "family": "誇張",
+      "severity": "medium",
+      "re": "強力な|可能性を広げ|最大限に(活用|引き出)|効率的に|効果的に|飛躍的",
+      "hint": "Soft hype. Name what actually changed.",
+      "minCount": 2
+    },
+    {
+      "id": "ja-can-do",
+      "family": "翻訳調",
+      "severity": "strong",
+      "re": "することが(でき|可能)(ます|です|る)|ことが可能(です|になります|となります)",
+      "hint": "Translated 'can'. 「〜することができます」→「〜できます」。"
+    },
+    {
+      "id": "ja-can-do-soft",
+      "family": "翻訳調",
+      "severity": "medium",
+      "re": "(?<!す)ることが(でき|可能)(ます|です|る|た)|[くぐすつぬぶむう]ことが(でき|可能)(ます|です|る|た)",
+      "hint": "'Is able to' from translation. 「書くことができます」→「書けます」。"
+    },
+    {
+      "id": "ja-regarding",
+      "family": "翻訳調",
+      "severity": "medium",
+      "re": "に関して(は)?|において(は)?|を通じて|を通して|に対して(は)?",
+      "hint": "Stiff joints from translation. 「この動画を通じて学びました」→「この動画で学びました」。",
+      "minCount": 2
+    },
+    {
+      "id": "ja-by-passive",
+      "family": "翻訳調",
+      "severity": "medium",
+      "re": "(AI|人工知能|ツール|システム)によって(作|生成|書|行わ)",
+      "hint": "'Made by AI' passive. Put the doer first: 「AIが書いた」。"
+    },
+    {
+      "id": "ja-pronoun",
+      "family": "翻訳調",
+      "severity": "medium",
+      "re": "彼女は|彼らは|それは[^。\\n]{0,20}です。|これらの",
+      "hint": "Pronouns a Japanese writer would drop. Leave the subject out, or name it."
+    },
+    {
+      "id": "ja-important",
+      "family": "翻訳調",
+      "severity": "medium",
+      "re": "(こと|の)が(重要|大切|不可欠)(です|である|となります)",
+      "hint": "'It is important to' from English. Say what to do: 「まず字幕を入れてください」。"
+    },
+    {
+      "id": "ja-staging-not",
+      "family": "演出",
+      "severity": "strong",
+      "re": "単なる[^。\\n]{1,24}(ではなく|ではありません)|ただの[^。\\n]{1,24}ではありません",
+      "hint": "The 'not just X, but Y' reveal. Say Y."
+    },
+    {
+      "id": "ja-staging-answer",
+      "family": "演出",
+      "severity": "medium",
+      "re": "(答え|理由|秘密|ポイント|結論)は(簡単|シンプル|ズバリ)?(です)?[：:。]|その(答え|理由)とは[？?]",
+      "hint": "A drum-roll line. Give the answer first."
+    },
+    {
+      "id": "ja-connector",
+      "family": "接続詞の連打",
+      "severity": "medium",
+      "re": "(^|[。！？\\n])(さらに|また|加えて|そして|しかしながら|一方で)、",
+      "hint": "Sentence-start connectors pile up. Most can go.",
+      "minCount": 3
+    },
+    {
+      "id": "ja-shiyou",
+      "family": "誘いの決まり文句",
+      "severity": "medium",
+      "re": "(しましょう|みましょう|ましょう)[！!。]",
+      "hint": "'Let's ~!' over and over reads like a template. Use it once at most.",
+      "minCount": 2
+    },
+    {
+      "id": "ja-exclaim",
+      "family": "記号",
+      "severity": "medium",
+      "re": "[！!]",
+      "hint": "Many exclamation marks. Keep one.",
+      "minCount": 3
+    },
+    {
+      "id": "ja-residue",
+      "family": "チャットの残り",
+      "severity": "strong",
+      "re": "承知しました|もちろんです[！!。]|以下は[^。\\n]{0,20}(翻訳|日本語版|書き直し)|AIとして",
+      "hint": "Left over from a chat window. Delete."
+    }
+  ],
+  "any": [
+    {
+      "id": "emdash",
+      "family": "punctuation",
+      "severity": "strong",
+      "re": "[—―]",
+      "hint": "Long dash (also ――). Use 、 or 。 or a colon."
+    },
+    {
+      "id": "emoji",
+      "family": "punctuation",
+      "severity": "medium",
+      "re": "(?![©®™])\\p{Extended_Pictographic}",
+      "hint": "Emoji in the text."
+    },
+    {
+      "id": "bold-pile",
+      "family": "formatting",
+      "severity": "medium",
+      "re": "\\*\\*[^*]{1,40}\\*\\*",
+      "hint": "Bold used as decoration. Keep one at most.",
+      "minCount": 3
+    },
+    {
+      "id": "halfwidth-punct",
+      "family": "punctuation",
+      "severity": "medium",
+      "re": "[ぁ-んァ-ヶ一-龠][,.](\\s|$)",
+      "hint": "English comma or period after Japanese. Use 、 and 。"
+    }
+  ]
+}

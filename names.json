@@ -1,0 +1,21 @@
+{
+  "_about": "Names across languages. When the Korean source has one of the 'ko' spellings, the post in another language may use any spelling listed for that language. A name in a post that is neither in the source nor here (with its Korean spelling in the source) fails the check. 'always' names may appear without being in the source (your own brand). Add your own: copy this file into the run folder as names.json; entries there are added to these.",
+  "always": ["CONNECT AI LAB", "AI Mentor Jay", "AIメンター・ジェイ", "AIメンタージェイ", "Visual Vibe Coding", "connect-ai-writer", "connect-ai-localizer", "connect-ai-marketer", "connect-ai-motion", "connect-ai-video-motion", "connect-ai-product-photo"],
+  "names": [
+    {"ko": ["쓰레드", "스레드", "Threads"], "en": ["Threads"], "ja": ["Threads", "スレッズ"], "es": ["Threads"]},
+    {"ko": ["네이버 블로그", "네이버"], "en": ["Naver", "Naver Blog"], "ja": ["Naver", "ネイバー", "NAVER"], "es": ["Naver"]},
+    {"ko": ["X", "엑스", "트위터"], "en": ["X", "Twitter"], "ja": ["X", "Twitter", "ツイッター", "エックス"], "es": ["X", "Twitter"]},
+    {"ko": ["유튜브", "YouTube"], "en": ["YouTube"], "ja": ["YouTube", "ユーチューブ"], "es": ["YouTube"]},
+    {"ko": ["인스타그램", "인스타", "Instagram"], "en": ["Instagram"], "ja": ["Instagram", "インスタグラム", "インスタ"], "es": ["Instagram"]},
+    {"ko": ["링크드인", "LinkedIn"], "en": ["LinkedIn"], "ja": ["LinkedIn", "リンクトイン"], "es": ["LinkedIn"]},
+    {"ko": ["Ego Lite", "에고 라이트"], "en": ["Ego Lite"], "ja": ["Ego Lite"], "es": ["Ego Lite"]},
+    {"ko": ["AI 멘토 제이", "제이"], "en": ["AI Mentor Jay", "Jay"], "ja": ["AIメンター・ジェイ", "ジェイ", "Jay"], "es": ["AI Mentor Jay", "Jay"]},
+    {"ko": ["비주얼 바이브코딩"], "en": ["Visual Vibe Coding"], "ja": ["Visual Vibe Coding", "ビジュアル・バイブコーディング"], "es": ["Visual Vibe Coding"]},
+    {"ko": ["바이브코딩", "바이브 코딩"], "en": ["vibe coding"], "ja": ["バイブコーディング", "vibe coding"], "es": ["vibe coding"]},
+    {"ko": ["클로드 코드", "Claude Code"], "en": ["Claude Code"], "ja": ["Claude Code"], "es": ["Claude Code"]},
+    {"ko": ["코덱스", "Codex"], "en": ["Codex"], "ja": ["Codex"], "es": ["Codex"]},
+    {"ko": ["챗GPT", "ChatGPT"], "en": ["ChatGPT"], "ja": ["ChatGPT"], "es": ["ChatGPT"]},
+    {"ko": ["AI", "인공지능"], "en": ["AI"], "ja": ["AI", "人工知能"], "es": ["IA", "AI"]},
+    {"ko": ["한글", "한국어", "한국"], "en": ["Korean", "Korea"], "ja": ["韓国語", "ハングル", "韓国"], "es": ["coreano", "coreana", "coreanas", "coreanos", "Corea"]}
+  ]
+}
