@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
+import {banner} from '../lib/banner.mjs';
 
 const argv = process.argv.slice(2);
 const VALUE = ['to', 'for', 'voice', 'name', 'out', 'title', 'slug', 'lang', 'after', 'ja', 'es', 'agent', 'dir', 'only', 'register'];
@@ -40,7 +41,7 @@ the way a native writer would write them. Drafts only; it never posts.
 Install the skill: npx github:wonseokjung/connect-ai-localizer install-skill`;
 
 async function main() {
-  if (!cmd || cmd === 'help' || opts.help) { console.log(HELP); return; }
+  if (!cmd || cmd === 'help' || opts.help) { console.log(banner()); console.log(HELP); return; }
   if (cmd === 'version' || opts.version) { console.log(VERSION); return; }
   switch (cmd) {
     case 'start': {
@@ -129,6 +130,7 @@ async function main() {
     }
     case 'install-skill': {
       const {installSkill} = await import('../lib/install.mjs');
+      console.log(banner());
       console.log(`Installing the ${KIT_NAME} skill:`);
       installSkill({agent: opts.agent || 'all', dir: opts.dir, dryRun: !!opts['dry-run']});
       console.log('Done. Open a new chat and say: "이 글 영어, 일본어, 스페인어로 현지화해 줘" or "localize this post for Japan".');
