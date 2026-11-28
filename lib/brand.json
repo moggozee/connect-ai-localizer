@@ -1,7 +1,7 @@
 {
   "kit": "connect-ai-localizer",
   "employee": {
-    "ko": "AI 현지화 에이전트",
+    "ko": "현지화 AI 에이전트",
     "en": "AI Localization Agent"
   },
   "by": "AI Mentor Jay",
