@@ -1,7 +1,7 @@
 {
   "name": "connect-ai-localizer",
   "version": "0.1.0",
-  "description": "Your AI localization employee: takes your Korean post or your video's Korean subtitles and writes posts in English, Japanese and Spanish that read as if a native writer wrote them. Re-written, not translated: a voice sheet per language from your own Korean voice, our own AI-tell lists for each language, platform rules for X, LinkedIn, Substack, Medium, Reddit, note and Zenn, a fact lock that holds every number, name, quote and up/down word to the Korean source, and a second native read. Saves drafts only, never posts.",
+  "description": "Your AI localization automation agent: takes your Korean post or your video's Korean subtitles and writes posts in English, Japanese and Spanish that read as if a native writer wrote them. Re-written, not translated: a voice sheet per language from your own Korean voice, our own AI-tell lists for each language, platform rules for X, LinkedIn, Substack, Medium, Reddit, note and Zenn, a fact lock that holds every number, name, quote and up/down word to the Korean source, and a second native read. Saves drafts only, never posts.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "author": "CONNECT AI LAB",
@@ -35,5 +35,5 @@
     "README.ko.md",
     "LICENSE"
   ],
-  "keywords": ["localization", "translation", "japanese", "spanish", "english", "x", "linkedin", "substack", "medium", "reddit", "note", "zenn", "humanizer", "fact-check", "agent-skill", "claude-code", "codex", "connect-ai-lab"]
+  "keywords": ["localization", "translation", "japanese", "spanish", "english", "x", "linkedin", "substack", "medium", "reddit", "note", "zenn", "humanizer", "fact-check", "agent-skill", "claude-code", "codex", "connect-ai-lab", "ai-agent", "automation-agent"]
 }
